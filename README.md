@@ -5,15 +5,16 @@
 
 自托管 Telegram 机器人，把你关注的知乎作者的新回答、文章和想法发到私聊。每位用户独立管理账号、代理和订阅，可以按作者选择「仅原创」或「全动态」。
 
-> **消息示例**（虚构内容）
->
-> **小林** 回答了问题
->
-> **为什么同一条动态有时会收到两次？**
->
-> 如果消息已经送达，但发送端没有收到确认，再次发送就可能产生重复。
->
-> 2026-12-19 09:30 · 查看原文
+主要功能示例：
+<p align="center">
+  <img width="43.86%" src="https://github.com/user-attachments/assets/8c8cdb39-c799-4c27-836c-53e780c747bb" /><img width="41.14%" src="https://github.com/user-attachments/assets/6ff9a5a0-7cf0-4a37-b20f-28dd547296d7" />
+</p>
+
+<p align="center">
+  <img width="85%" src="https://github.com/user-attachments/assets/56eb9f60-41fd-4061-9c60-367c1a8335a8" />
+</p>
+
+
 
 ## 开始使用
 
