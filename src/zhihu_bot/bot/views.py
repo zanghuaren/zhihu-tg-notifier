@@ -71,7 +71,7 @@ def render_start_panel(
             "<b>知乎订阅</b>\n\n"
             f"账号：{account_str}\n"
             f"订阅：{subs_count} 人\n"
-            f"代理：<code>{proxy_disp}</code>"
+            f"代理： <code>{proxy_disp}</code>"
         )
         kb = InlineKeyboardMarkup(
             [
@@ -84,7 +84,7 @@ def render_start_panel(
         )
         return text, kb
 
-    text = f"<b>知乎订阅</b>\n\n代理：<code>{proxy_disp}</code>\n状态：未登录"
+    text = f"<b>知乎订阅</b>\n\n代理： <code>{proxy_disp}</code>\n状态：未登录"
     kb = InlineKeyboardMarkup(
         [
             [
@@ -109,7 +109,7 @@ def render_proxy_panel(
     if user.proxy_url:
         masked = html.escape(mask_proxy_url(user.proxy_url))
         lines.append("状态：已配置")
-        lines.append(f"地址：<code>{masked}</code>")
+        lines.append(f"地址： <code>{masked}</code>")
         next_btn = (
             InlineKeyboardButton("订阅管理", callback_data="sub:list")
             if session.is_logged_in
@@ -139,6 +139,8 @@ def render_login_panel(
     extra_note: str = "",
 ) -> tuple[str, InlineKeyboardMarkup]:
     dev_str = html.escape(f"{session.device.brand} {session.device.model}")
+    # Keep the thin space outside the copyable device text.
+    device_line = f"机型：\u2009<code>{dev_str}</code>"
     proxy_str = html.escape(mask_proxy_url(user.proxy_url))
 
     lines: list[str] = ["<b>知乎账号</b>"]
@@ -152,9 +154,9 @@ def render_login_panel(
         ut = html.escape(tok.url_token or tok.uid)
         lines.append("状态：已登录")
         lines.append(f"账号：{name} (<code>{ut}</code>)")
-        lines.append(f"机型：<code>{dev_str}</code>")
-        lines.append(f"代理：<code>{proxy_str}</code>")
-        lines.append(f"有效至：<code>{fmt_time(tok.expires_at)}</code>")
+        lines.append(device_line)
+        lines.append(f"代理： <code>{proxy_str}</code>")
+        lines.append(f"有效至： <code>{fmt_time(tok.expires_at)}</code>")
         if user.paused_reason:
             lines.extend(["", f"轮询已暂停：{html.escape(user.paused_reason)}"])
         kb = InlineKeyboardMarkup(
@@ -172,8 +174,8 @@ def render_login_panel(
         )
     else:
         lines.append("状态：未登录")
-        lines.append(f"机型：<code>{dev_str}</code>")
-        lines.append(f"代理：<code>{proxy_str}</code>")
+        lines.append(device_line)
+        lines.append(f"代理： <code>{proxy_str}</code>")
         kb = InlineKeyboardMarkup(
             [
                 [InlineKeyboardButton("短信登录", callback_data="auth:sms")],

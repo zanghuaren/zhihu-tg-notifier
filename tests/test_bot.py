@@ -84,7 +84,8 @@ def test_panel_renderers_mask_credentials_and_escape_fields() -> None:
     proxied_user = _make_user(proxy_url="socks5://alice:supersecret@1.1.1.1:1080")
     proxy_text, _ = render_proxy_panel(proxied_user, sess)
     assert "supersecret" not in proxy_text
-    assert "alice:***@1.1.1.1:1080" in proxy_text
+    proxy_code = "<code>socks5://alice:***@1.1.1.1:1080</code>"
+    assert f"地址： {proxy_code}" in proxy_text
 
     sess.token = AuthToken(
         access_token="tok",
@@ -106,3 +107,19 @@ def test_panel_renderers_mask_credentials_and_escape_fields() -> None:
     assert "Alice &lt;Test&gt;" in detail_text
     assert "Writer &amp; Engineer" in detail_text
     assert "1.2 万关注" in detail_text
+
+
+def test_account_panel_spacing_outside_code() -> None:
+    user = _make_user(proxy_url="socks5://alice:pass@1.1.1.1:1080")
+    session = user.session
+    proxy = "代理： <code>socks5://alice:***@1.1.1.1:1080</code>"
+    device = f"机型：\u2009<code>{session.device.brand} {session.device.model}</code>"
+    for token in (None, AuthToken(access_token="tok", refresh_token="ref", expires_at=1999999999)):
+        session.token = token
+        login, _ = render_login_panel(user, session)
+        start, _ = render_start_panel(user, session, subs_count=0)
+        assert device in login.splitlines()
+        assert proxy in login.splitlines()
+        assert proxy in start.splitlines()
+        if token:
+            assert f"有效至： <code>{fmt_time(token.expires_at)}</code>" in login.splitlines()
