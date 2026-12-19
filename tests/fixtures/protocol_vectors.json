@@ -1,0 +1,51 @@
+{
+  "deviceVerifiedVectors": {
+    "laesVectors": [
+      {
+        "plaintextUtf8": "d41d8cd98f00b204e9800998ecf8427e",
+        "sf0abOutHex": "e2e1ca79db03b59b86ff5d64c272af32c941ae50826b60ecfd5a695aecd8b2fcf0ee2a944585b607f42c15f9cdd84e1f",
+        "sf0abOutB64": "4uHKedsDtZuG/11kwnKvMslBrlCCa2Ds/VppWuzYsvzw7iqURYW2B/QsFfnN2E4f"
+      },
+      {
+        "plaintextUtf8": "0123456789abcdef0123456789abcdef",
+        "sf0abOutHex": "f0bd365b61d269dbd21940b42cc2893086b8d6e464219c4f48bbfe45ea3816a95708ad2ed58abeffccb646d67a59f248",
+        "sf0abOutB64": "8L02W2HSadvSGUC0LMKJMIa41uRkIZxPSLv+Reo4FqlXCK0u1Yq+/8y2RtZ6WfJI"
+      },
+      {
+        "plaintextUtf8": "client_id=test&grant_type=password&timestamp=1700000000",
+        "sf0abOutHex": "24eb905ba8e985519c9675e19f38f1b309822b85570be28ff72f94ba1e22f0e99fd35849774819cbd22b74e917731d6555ad84ee340cc5efa5fb94dc65cc8245",
+        "sf0abOutB64": "JOuQW6jphVGclnXhnzjxswmCK4VXC+KP9y+Uuh4i8Omf01hJd0gZy9IrdOkXcx1lVa2E7jQMxe+l+5TcZcyCRQ=="
+      }
+    ],
+    "cloudIdEncryptVectors": [
+      {
+        "args": [
+          "2",
+          "",
+          "",
+          "app_build=42010&app_version=11.20.0",
+          "1355",
+          "1700000000",
+          "test_secret_key"
+        ],
+        "expectedHex": "8e071244d239a10077389e75feece36cc6288e38"
+      },
+      {
+        "args": [
+          "2",
+          "udid_abc",
+          "old_xyz",
+          "k1=v1&k2=v2",
+          "1355",
+          "1700000123",
+          "another_secret"
+        ],
+        "expectedHex": "7f03e6212a74c996f427230ee60fc1aedd99b881"
+      },
+      {
+        "withoutSecureKeyInput": "hello_zhihu_11_20_0",
+        "expectedB64": "QhHDM2wudKEfTK53etsNseIbcyA="
+      }
+    ]
+  }
+}

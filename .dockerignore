@@ -1,0 +1,13 @@
+# Only send the inputs that the image build needs.
+**
+!pyproject.toml
+!constraints.txt
+!README.md
+!LICENSE
+!src/
+!src/**
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.env*
+**/*.db*

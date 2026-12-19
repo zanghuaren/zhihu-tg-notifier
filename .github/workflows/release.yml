@@ -1,0 +1,43 @@
+name: Build distribution
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build
+      - run: python -m pip install -c constraints.txt dist/*.whl pytest
+      - run: python -m pip check && pytest
+      - name: Check distribution contents
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from tarfile import open as open_tar
+          from zipfile import ZipFile
+          with ZipFile(next(Path("dist").glob("*.whl"))) as wheel:
+              files = wheel.namelist()
+              assert {"zhihu_bot/py.typed", "zhihu_protocol/py.typed"} <= set(files)
+          with open_tar(next(Path("dist").glob("*.tar.gz"))) as source:
+              files.extend(source.getnames())
+          for name in files:
+              path = Path(name)
+              assert not path.name.startswith(".env") and ".db" not in path.name
+              assert not set(path.parts).intersection({"data", ".venv", ".git", "__pycache__"})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/*
+          if-no-files-found: error

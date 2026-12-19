@@ -1,0 +1,5 @@
+# Keep using the original host data directory on upgrades.
+services:
+  zhihu-bot:
+    volumes:
+      - ./data:/app/data

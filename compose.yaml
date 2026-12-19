@@ -1,0 +1,15 @@
+services:
+  zhihu-bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ZHIHU_DATA_DIR: /app/data
+    volumes:
+      - zhihu-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  zhihu-data:

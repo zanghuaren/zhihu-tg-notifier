@@ -1,0 +1,24 @@
+[Unit]
+Description=Zhihu Telegram Subscription Push Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zhihu
+Group=zhihu
+WorkingDirectory=/opt/zhihu-tg-notifier
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/zhihu-tg-notifier/.env
+ExecStart=/opt/zhihu-tg-notifier/.venv/bin/zhihu-bot
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/zhihu-tg-notifier/data
+
+[Install]
+WantedBy=multi-user.target
